@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-char;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  html,
+  body {
+    background-color: theme("colors.ink");
+    color: theme("colors.bone");
+  }
+
+  body {
+    @apply font-body antialiased;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: theme("colors.ember");
+    color: theme("colors.bone");
+  }
+
+  :focus-visible {
+    outline: 2px solid theme("colors.ember");
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .kicker {
+    @apply font-mono text-[11px] uppercase tracking-widest2 text-gold-smoke;
+  }
+
+  .data-tag {
+    @apply font-mono text-xs uppercase tracking-wider text-gold-smoke/90;
+  }
+
+  .drop-cap::first-letter {
+    font-family: theme("fontFamily.display");
+    font-size: 3.6em;
+    line-height: 0.85;
+    float: left;
+    padding-right: 0.09em;
+    padding-top: 0.03em;
+    color: theme("colors.ember");
+  }
+}
