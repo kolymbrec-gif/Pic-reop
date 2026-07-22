@@ -32,10 +32,13 @@
         </div>
 
         <div class="hero__layer hero__layer--video" data-layer="video" aria-hidden="true">
-          <video id="grill-video" muted playsinline preload="auto" poster="public/media/grill-poster.jpg">
-            <source src="public/media/kling_20260723_VIDEO_A_raw_marb_973_0.mp4" type="video/mp4">
-          </video>
-          <img class="hero__poster" src="public/media/grill-poster.jpg" alt="Стейк рибай на решётке над углями" hidden>
+          <figure class="hero__screen">
+            <video id="grill-video" muted playsinline preload="auto" poster="public/media/grill-poster.jpg">
+              <source src="public/media/kling_20260723_VIDEO_A_raw_marb_973_0.mp4" data-mobile="public/media/grill-mobile.mp4" type="video/mp4">
+              <source src="public/media/grill.webm" data-mobile="public/media/grill-mobile.webm" type="video/webm">
+            </video>
+            <img class="hero__poster" src="public/media/grill-poster.jpg" alt="Стейк рибай на решётке над углями" hidden>
+          </figure>
         </div>
 
         <div class="hero__layer hero__layer--sliced" data-layer="sliced">

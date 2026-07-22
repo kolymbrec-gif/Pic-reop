@@ -128,15 +128,28 @@ img, video { display: block; max-width: 100%; }
 .hero__layer--video,
 .hero__layer--sliced { opacity: 0; }
 
-.hero__layer--video { will-change: opacity, transform; background: var(--ink); }
+/* огонь — компактный «экран» по центру, а не полноэкранное видео */
+.hero__layer--video {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ink);
+  will-change: opacity, transform;
+}
 
-/* нижний градиент: читаемость подписей поверх огня */
-.hero__layer--video::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(11, 10, 8, 0.65), transparent 32%);
-  pointer-events: none;
+.hero__screen {
+  width: min(72vw, 118vh, 64rem);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  box-shadow: 0 2.5rem 5rem rgba(0, 0, 0, 0.55);
+}
+
+.hero__screen video,
+.hero__screen .hero__poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
 .hero__layer--raw { will-change: opacity; }
@@ -595,6 +608,8 @@ img, video { display: block; max-width: 100%; }
     aspect-ratio: 9 / 16;
     max-height: 86svh;
   }
+
+  .hero__screen { width: 92vw; }
 
   .doneness__scale { grid-template-columns: 1fr 1fr; }
 }

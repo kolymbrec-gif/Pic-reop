@@ -96,7 +96,10 @@
   // скролл управляет только кроссфейдами
   const scrubEnabled = !(window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 820);
   if (!scrubEnabled) {
+    // лёгкая версия файла: лупу не нужны покадровые keyframes и 720p
     video.loop = true;
+    video.querySelectorAll('source[data-mobile]').forEach((s) => { s.src = s.dataset.mobile; });
+    video.load();
   }
 
   let duration = 0;
@@ -155,14 +158,15 @@
     // фаза 2: кроссфейд фото → видео, scrub по прогрессу
     const videoIn = smoothstep(p, P1, 0.27);
     const zoomOut = smoothstep(p, P2, 1);
-    // сырой кадр гасим после кроссфейда: при «отдалении камеры»
-    // за краями видео должен быть чистый фон, а не первое фото
-    if (layerRaw) layerRaw.style.opacity = (1 - smoothstep(p, 0.32, 0.5)).toFixed(3);
+    // сырой кадр гасим синхронно с появлением «экрана»:
+    // вокруг компактного видео должен остаться чистый фон
+    if (layerRaw) layerRaw.style.opacity = (1 - smoothstep(p, 0.17, 0.30)).toFixed(3);
     if (layerVideo) {
       layerVideo.style.opacity = videoIn.toFixed(3);
-      // фаза 3: камера «отдаляется» — scale down + лёгкий pan вверх
+      // вход «экрана» с лёгким scale, фаза 3: камера «отдаляется» — scale down + pan вверх
+      const scale = (0.965 + 0.035 * videoIn) * (1 - 0.09 * zoomOut);
       layerVideo.style.transform =
-        `translate3d(0, ${(-3 * zoomOut).toFixed(2)}%, 0) scale(${(1 - 0.09 * zoomOut).toFixed(4)})`;
+        `translate3d(0, ${(-3 * zoomOut).toFixed(2)}%, 0) scale(${scale.toFixed(4)})`;
     }
 
     if (duration > 0 && video.readyState >= 2) {
