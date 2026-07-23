@@ -1,0 +1,8 @@
+{
+  "name": "ribeye-philosophy",
+  "private": true,
+  "description": "Одностраничный сайт-манифест «Рибай как философия»",
+  "scripts": {
+    "start": "npx --yes http-server . -p 8080 -c-1 -o"
+  }
+}

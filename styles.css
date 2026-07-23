@@ -1,0 +1,615 @@
+/* ═══════════════════════════════════════════════════════════
+   Рибай как философия — дизайн-система
+   палитра взята из материала: фон исходных фото, огонь, соль
+   ═══════════════════════════════════════════════════════════ */
+
+:root {
+  --ink:        #0B0A08;
+  --bone:       #F2EAE0;
+  --ember:      #C1440E;
+  --char:       #2B2622;
+  --gold-smoke: #B08944;
+  --herb:       #6B7353;
+
+  --font-display: "Fraunces", "Times New Roman", serif;
+  --font-body:    "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-mono:    "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+
+  --margin: clamp(1.5rem, 7vw, 7.5rem);
+  --measure: 34rem;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  background: var(--ink);
+  color: var(--bone);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img, video { display: block; max-width: 100%; }
+
+::selection { background: var(--ember); color: var(--bone); }
+
+:focus-visible {
+  outline: 2px solid var(--ember);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -4rem;
+  left: var(--margin);
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  background: var(--ember);
+  color: var(--bone);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  text-decoration: none;
+  transition: top 0.2s;
+}
+.skip-link:focus { top: 1rem; }
+
+/* ── шапка ─────────────────────────────────────────────── */
+
+.topbar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 1.75rem var(--margin);
+}
+
+.topbar__mark {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 500;
+  color: var(--bone);
+  text-decoration: none;
+  letter-spacing: 0.01em;
+}
+
+.topbar__dot { color: var(--ember); }
+
+.topbar__meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  color: var(--gold-smoke);
+}
+
+/* ── hero: sticky-сцена на 320vh ───────────────────────── */
+
+.hero {
+  position: relative;
+  height: 320vh;
+  background: var(--ink);
+}
+
+.hero__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.hero__layer {
+  position: absolute;
+  inset: 0;
+}
+
+.hero__layer img,
+.hero__layer video,
+.hero__poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  user-select: none;
+}
+
+.hero__layer--raw img { transform: scale(1.04); will-change: transform; }
+
+.hero__layer--video,
+.hero__layer--sliced { opacity: 0; }
+
+/* огонь — компактный «экран» по центру, а не полноэкранное видео */
+.hero__layer--video {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ink);
+  will-change: opacity, transform;
+}
+
+.hero__screen {
+  width: min(72vw, 118vh, 64rem);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  box-shadow: 0 2.5rem 5rem rgba(0, 0, 0, 0.55);
+}
+
+.hero__screen video,
+.hero__screen .hero__poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero__layer--raw { will-change: opacity; }
+
+/* финальный кадр: тарелка занимает центр, поля — как в меню */
+.hero__layer--sliced {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ink);
+  will-change: opacity;
+}
+
+.hero__plate {
+  height: min(86vh, 86svh);
+  aspect-ratio: 9 / 16;
+  max-width: calc(100vw - 2 * var(--margin));
+  transform: scale(1.06);
+  will-change: transform;
+  box-shadow: 0 3rem 6rem rgba(0, 0, 0, 0.55);
+}
+
+.hero__plate img { object-position: center; }
+
+/* соль: частицы поверх сырого кадра */
+.salt { position: absolute; inset: 0; overflow: hidden; }
+
+.salt i {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  background: var(--bone);
+  opacity: 0.5;
+  will-change: transform;
+}
+
+/* заголовок */
+.hero__title {
+  position: absolute;
+  left: var(--margin);
+  bottom: 18vh;
+  z-index: 3;
+  will-change: opacity, transform;
+}
+
+.hero__title h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 7.5vw, 6.5rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.hero__sub {
+  margin-top: 1.25rem;
+  font-family: var(--font-mono);
+  font-size: clamp(0.75rem, 1.1vw, 0.875rem);
+  letter-spacing: 0.18em;
+  color: var(--gold-smoke);
+}
+
+/* подписи фаз */
+.hero__caption {
+  position: absolute;
+  left: var(--margin);
+  bottom: 6vh;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  opacity: 0;
+  will-change: opacity;
+}
+
+.hero__caption-word {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.375rem;
+  color: var(--bone);
+}
+
+.hero__caption-data {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: var(--gold-smoke);
+}
+
+/* прогресс-рейка справа */
+.hero__rail {
+  position: absolute;
+  right: calc(var(--margin) / 2);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1.5rem;
+}
+
+.hero__rail-track {
+  position: absolute;
+  right: -0.85rem;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: color-mix(in srgb, var(--bone) 18%, transparent);
+}
+
+.hero__rail-fill {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 0%;
+  background: var(--ember);
+}
+
+.hero__rail-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  color: color-mix(in srgb, var(--bone) 38%, transparent);
+  transition: color 0.35s;
+}
+
+.hero__rail-label.is-active { color: var(--bone); }
+
+/* подсказка */
+.hero__hint {
+  position: absolute;
+  bottom: 6vh;
+  right: var(--margin);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.2em;
+  color: color-mix(in srgb, var(--bone) 55%, transparent);
+  will-change: opacity;
+}
+
+.hero__hint-line {
+  width: 1px;
+  height: 3rem;
+  background: linear-gradient(var(--gold-smoke), transparent);
+}
+
+/* ── секции: редакторская вёрстка ──────────────────────── */
+
+.section { padding: clamp(6rem, 14vh, 10rem) var(--margin); }
+
+.section__inner { max-width: 68rem; margin: 0 auto; }
+
+.overline {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-smoke);
+  margin-bottom: 1.5rem;
+}
+
+.section h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  margin-bottom: clamp(2.5rem, 6vh, 4rem);
+  text-wrap: balance;
+}
+
+.data {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  color: var(--gold-smoke);
+}
+
+.data--herb { color: var(--herb); }
+
+/* манифест: две колонки, крупная вводная буква */
+
+.manifest__cols {
+  columns: 2;
+  column-gap: clamp(2.5rem, 5vw, 4.5rem);
+  max-width: 58rem;
+}
+
+.manifest__cols p {
+  break-inside: avoid;
+  margin-bottom: 1.5rem;
+  color: color-mix(in srgb, var(--bone) 88%, transparent);
+}
+
+.manifest__lead::first-letter {
+  float: left;
+  font-family: var(--font-display);
+  font-size: 4.4em;
+  line-height: 0.82;
+  padding: 0.04em 0.12em 0 0;
+  color: var(--ember);
+  font-weight: 500;
+}
+
+.herb-mark {
+  font-style: normal;
+  border-bottom: 1px solid var(--herb);
+}
+
+/* ритуал: 01–04 — единственная нумерация на странице */
+
+.ritual__list {
+  list-style: none;
+  counter-reset: none;
+  border-top: 1px solid var(--char);
+}
+
+.ritual__item {
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  gap: 1.5rem;
+  padding: clamp(2rem, 5vh, 3rem) 0;
+  border-bottom: 1px solid var(--char);
+}
+
+.ritual__num {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  letter-spacing: 0.1em;
+  color: var(--ember);
+  padding-top: 0.5rem;
+}
+
+.ritual__body h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 2.4vw, 1.875rem);
+  font-weight: 500;
+  margin-bottom: 0.75rem;
+}
+
+.ritual__body p {
+  max-width: var(--measure);
+  color: color-mix(in srgb, var(--bone) 82%, transparent);
+}
+
+.ritual__body .data { margin-top: 0.9rem; }
+
+/* мраморность: крупный кроп + текст */
+
+.marbling {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: center;
+  max-width: calc(68rem + 2 * var(--margin));
+  margin: 0 auto;
+}
+
+.marbling__figure {
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: var(--char);
+}
+
+.marbling__figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 58%;
+  transform: scale(1.25);
+  transform-origin: center 58%;
+}
+
+.marbling__text p { max-width: var(--measure); color: color-mix(in srgb, var(--bone) 85%, transparent); }
+.marbling__text .data { margin-top: 1.5rem; }
+
+/* шкала прожарки: срезы разного оттенка */
+
+.doneness__scale {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 2rem);
+}
+
+.doneness__step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1.25rem;
+  background: var(--char);
+}
+
+.doneness__slice {
+  height: 5.75rem;
+  border-radius: 48% 52% 45% 55% / 62% 66% 34% 38%;
+  background:
+    radial-gradient(120% 105% at 50% 40%,
+      color-mix(in srgb, var(--core) 78%, #E9BE96) 0%,
+      var(--core) 42%,
+      var(--core) 62%,
+      color-mix(in srgb, var(--core) 45%, #1C120B) 86%,
+      #16100A 100%);
+  box-shadow:
+    inset 0 0 0 3px rgba(22, 13, 7, 0.9),
+    inset 0 0 0 7px rgba(87, 52, 26, 0.55);
+}
+
+.doneness__name {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.doneness__step--chosen { outline: 1px solid var(--ember); outline-offset: 3px; }
+
+.doneness__flag {
+  position: absolute;
+  top: -0.7rem;
+  left: 1.25rem;
+  padding: 0.15rem 0.55rem;
+  background: var(--ember);
+  color: var(--bone);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+}
+
+.doneness__note {
+  margin-top: clamp(2.5rem, 6vh, 4rem);
+  max-width: var(--measure);
+  color: color-mix(in srgb, var(--bone) 78%, transparent);
+}
+
+/* ── CTA ───────────────────────────────────────────────── */
+
+.cta { border-top: 1px solid var(--char); }
+
+.cta__inner { text-align: left; }
+
+.cta__text { max-width: var(--measure); color: color-mix(in srgb, var(--bone) 82%, transparent); }
+
+.cta__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.75rem;
+  margin-top: 2.5rem;
+}
+
+.button {
+  display: inline-block;
+  padding: 1.05rem 2.4rem;
+  background: var(--ember);
+  color: var(--bone);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.25s;
+}
+
+.button:hover { background: color-mix(in srgb, var(--ember) 82%, var(--ink)); }
+
+/* ── футер ─────────────────────────────────────────────── */
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 2.5rem var(--margin);
+  border-top: 1px solid var(--char);
+}
+
+.footer__mark { font-family: var(--font-display); font-size: 1.125rem; font-weight: 500; }
+
+.footer__copy {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: color-mix(in srgb, var(--bone) 45%, transparent);
+}
+
+/* ── плавное появление секций (очень сдержанное) ───────── */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(1.25rem);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.is-in { opacity: 1; transform: none; }
+
+/* ── reduced motion: статичная версия без скраббинга ───── */
+
+.rm .reveal { opacity: 1; transform: none; transition: none; }
+
+.rm .hero { height: auto; }
+
+.rm .hero__stage { position: relative; height: auto; overflow: visible; }
+
+.rm .hero__layer { position: relative; inset: auto; opacity: 1; height: 100vh; }
+
+.rm .hero__layer--raw img { transform: none; }
+
+.rm .hero__layer--video video { display: none; }
+.rm .hero__poster { display: block !important; }
+.rm .hero__poster[hidden] { display: block !important; }
+
+.rm .hero__plate { transform: none; }
+
+.rm .hero__title { bottom: auto; top: 22vh; }
+
+.rm .hero__caption { opacity: 1; position: absolute; }
+.rm .hero__caption[data-caption="raw"] { top: calc(100vh - 12vh); bottom: auto; }
+.rm .hero__caption[data-caption="fire"] { top: calc(200vh - 12vh); bottom: auto; }
+.rm .hero__caption[data-caption="cut"] { top: calc(300vh - 12vh); bottom: auto; }
+
+.rm .hero__rail, .rm .hero__hint { display: none; }
+
+.rm .salt i { opacity: 0.4; }
+
+/* ── адаптив ───────────────────────────────────────────── */
+
+@media (max-width: 900px) {
+  .marbling { grid-template-columns: 1fr; }
+  .doneness__scale { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  body { font-size: 1rem; }
+
+  .manifest__cols { columns: 1; }
+
+  .ritual__item { grid-template-columns: 2.75rem 1fr; gap: 1rem; }
+
+  .hero__title { bottom: 22vh; right: var(--margin); }
+
+  .hero__rail { display: none; }
+
+  .hero__caption { bottom: 5vh; max-width: 70vw; }
+
+  .hero__hint { right: auto; left: var(--margin); bottom: 14vh; }
+
+  .hero__plate {
+    height: auto;
+    width: calc(100vw - 3rem);
+    aspect-ratio: 9 / 16;
+    max-height: 86svh;
+  }
+
+  .hero__screen { width: 92vw; }
+
+  .doneness__scale { grid-template-columns: 1fr 1fr; }
+}
